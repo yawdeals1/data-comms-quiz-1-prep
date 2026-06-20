@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Communications — Quiz Prep</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Data Communications Quiz Prep</h1>
+    <div class="sub">Class 1 + Lecture 2 — flashcards, quiz, calculation drills, diagrams</div>
+  </div>
+  <div class="stat" id="globalStat"></div>
+</header>
+
+<nav>
+  <button data-view="flash" class="active">Flashcards</button>
+  <button data-view="quiz">Quiz</button>
+  <button data-view="drills">Calculation Drills</button>
+  <button data-view="diagrams">Diagrams</button>
+</nav>
+
+<main>
+
+  <!-- FLASHCARDS VIEW -->
+  <section id="view-flash" class="view active">
+    <div class="toolbar">
+      <select id="flashDeck">
+        <option value="all">All decks</option>
+        <option value="Class 1">Class 1</option>
+        <option value="Lecture 2">Lecture 2</option>
+      </select>
+      <button class="btn" id="flashShuffle">Shuffle</button>
+      <button class="btn" id="flashReset">Reset progress</button>
+      <span class="stat" id="flashCount"></span>
+    </div>
+    <div class="card-stage">
+      <div class="flashcard" id="flashcard">
+        <span class="tag" id="flashTag"></span>
+        <span class="face-label" id="flashFace">FRONT — click to flip</span>
+        <div class="content" id="flashContent"></div>
+      </div>
+    </div>
+    <div class="card-controls">
+      <button class="btn bad" id="flashUnknown">✕ Still learning</button>
+      <button class="btn" id="flashPrev">← Prev</button>
+      <button class="btn" id="flashNext">Next →</button>
+      <button class="btn good" id="flashKnown">✓ Got it</button>
+    </div>
+    <p class="stat" style="text-align:center;margin-top:10px;" id="flashProgress"></p>
+  </section>
+
+  <!-- QUIZ VIEW -->
+  <section id="view-quiz" class="view">
+    <div class="toolbar">
+      <select id="quizDeck">
+        <option value="all">All decks</option>
+        <option value="Class 1">Class 1</option>
+        <option value="Lecture 2">Lecture 2</option>
+      </select>
+      <button class="btn primary" id="quizStart">Start / Restart Quiz</button>
+      <span class="stat" id="quizProgressStat"></span>
+    </div>
+    <div id="quizScore"></div>
+    <div id="quizArea"></div>
+  </section>
+
+  <!-- DRILLS VIEW -->
+  <section id="view-drills" class="view">
+    <div class="toolbar">
+      <select id="drillType">
+        <option value="freqperiod">Frequency ↔ Period</option>
+        <option value="wavelength">Wavelength (λ = c/f)</option>
+        <option value="bandwidth">Bandwidth (B = fh − fl)</option>
+        <option value="bitsperlevel">Bits per Level (log2 L)</option>
+        <option value="bin2dec">Binary → Decimal</option>
+        <option value="dec2bin">Decimal → Binary</option>
+        <option value="hex2dec">Hexadecimal → Decimal</option>
+        <option value="dec2hex">Decimal → Hexadecimal</option>
+        <option value="oct2dec">Octal → Decimal</option>
+        <option value="dec2oct">Decimal → Octal</option>
+        <option value="bin2hex">Binary → Hexadecimal</option>
+        <option value="hex2bin">Hexadecimal → Binary</option>
+        <option value="bin2oct">Binary → Octal</option>
+        <option value="oct2bin">Octal → Binary</option>
+      </select>
+      <button class="btn primary" id="drillNew">New Problem</button>
+      <span class="stat" id="drillStat"></span>
+    </div>
+    <div class="drill-box">
+      <div class="drill-prompt" id="drillPrompt"></div>
+      <div class="drill-input-row">
+        <input type="text" id="drillInput" placeholder="Your answer">
+        <button class="btn primary" id="drillCheck">Check</button>
+      </div>
+      <div class="feedback" id="drillFeedback"></div>
+    </div>
+  </section>
+
+  <!-- DIAGRAMS VIEW -->
+  <section id="view-diagrams" class="view">
+    <p class="stat">Reference diagrams generated for this course — click any image to open full size.</p>
+    <div class="diagram-grid" id="diagramGrid"></div>
+  </section>
+
+</main>
+
+<footer>Data Communications Quiz Prep — generated study tool</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
